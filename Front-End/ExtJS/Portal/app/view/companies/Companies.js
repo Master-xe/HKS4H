@@ -58,37 +58,37 @@ Ext.define('Portal.view.companies.Companies', {
         text: "Sociedad",
         dataIndex: 'ccode',
         sortable: true,
-        width: 100
+        width: 50
     },{
         text: "Nombre",
         dataIndex: 'cname',
         sortable: true,
-        width: 320
+        width: 350
     },{
         text: "RFC",
         dataIndex: 'crfc',
         sortable: false,
-        width: 120
+        width: 125
     },{
         text: "Registrada",
         dataIndex: 'cdate',
         sortable: false,
-        width: 175
+        width: 170
     },{
         text: "Actualizada",
         dataIndex: 'cupdt',
         sortable: false,
-        width: 175
+        width: 170
     },{
         text: "Vigencia CSD",
         dataIndex: 'expires',
         sortable: false,
-        width: 175
+        width: 120
     },{
         text: "Vigencia FIEL",
         dataIndex: 'expires2',
         sortable: false,
-        width: 175
+        width: 120
     },{
         text: "Bloqueada",
         dataIndex: 'clock',

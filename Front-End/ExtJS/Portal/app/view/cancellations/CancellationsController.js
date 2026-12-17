@@ -183,7 +183,7 @@ Ext.define('Portal.view.cancellations.CancellationsController', {
     {
         var record = grid.getStore().getAt(row);
 
-        if( record.get('idate').length > 10 )
+        if( record.get('seal').length > 0 )
         {
             window.open(Apps.Url.root + '/bovedani/cfdis/' + record.get('uuid') + '.xml');
         }   else
@@ -191,7 +191,7 @@ Ext.define('Portal.view.cancellations.CancellationsController', {
             Ext.MessageBox.show
             ({
                 title: 'Advertencia!',
-                msg: 'El documento parece no contar con el XML',
+                msg: 'El documento no tiene confirmación de solicitud y descarga del XML',
                 icon: Ext.MessageBox.WARNING,
                 buttons: Ext.MessageBox.OK
             });
