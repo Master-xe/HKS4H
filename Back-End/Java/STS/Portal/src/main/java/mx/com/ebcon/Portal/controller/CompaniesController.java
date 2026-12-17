@@ -116,7 +116,8 @@ public class CompaniesController
             try
             {
                 byte[] bytes = Base64.getDecoder().decode(company.getFlcsd());
-                fcsd = new ByteArrayInputStream(bytes); bytes = null;
+                company.setExpires(Utils.getPFXDate(bytes, company.getCpswd()));
+                fcsd = new ByteArrayInputStream(bytes);
             }   catch(IllegalArgumentException e)
             {
                 return new JResponse(500, -1, "SRV", "Error con el Sello/CSD: " + e.getMessage());
@@ -131,15 +132,13 @@ public class CompaniesController
             try
             {
                 byte[] bytes = Base64.getDecoder().decode(company.getFlpfx());
-                fpfx = new ByteArrayInputStream(bytes); bytes = null;
+                company.setExpires2(Utils.getPFXDate(bytes, company.getCpswd()));
+                fpfx = new ByteArrayInputStream(bytes);
             }   catch(IllegalArgumentException e)
             {
                 return new JResponse(500, -1, "SRV", "Error con la FIEL: " + e.getMessage());
             }
         }
-
-        company.setExpires(Utils.getPFXDate(fcsd, company.getCpswd()));
-        company.setExpires2(Utils.getPFXDate(fpfx, company.getCpswd()));
 
         try
         {

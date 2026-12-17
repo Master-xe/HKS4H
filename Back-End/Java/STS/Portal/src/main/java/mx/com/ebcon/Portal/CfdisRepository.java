@@ -24,31 +24,41 @@ public class CfdisRepository
     private CancellationsRepository dao;
 
     public List<Cfdi> cfdis = new ArrayList<Cfdi>();
+    public List<Cfdi> cfdis4 = new ArrayList<Cfdi>();
 
     @PostConstruct
-    public void initData()
-    {
-        genCfdis("ECC");
-    }
+    public void initData(){}
 
     public List<Cfdi> getCfdis()
     {
-        genCfdis("ECC");
+        genCfdis();
         return cfdis;
     }
 
     public List<Cfdi> getCfdisS4()
     {
-        genCfdis("S4H");
-        return cfdis;
+        genCfdisS4();
+        return cfdis4;
     }
 
-    private void genCfdis(String sapversion)
+    private void genCfdis()
     {
         try
         {
             Connection connection = dataSource.getConnection();
-            cfdis = dao.saplist(connection, sapversion);
+            cfdis = dao.saplist(connection);
+
+            try { connection.close(); } catch(SQLException e){}
+        }   catch(SQLException e){}
+    }
+
+    private void genCfdisS4()
+    {
+        try
+        {
+            Connection connection = dataSource.getConnection();
+            cfdis4 = dao.saps4list(connection);
+
             try { connection.close(); } catch(SQLException e){}
         }   catch(SQLException e){}
     }

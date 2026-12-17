@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.ByteArrayInputStream;
 
 import java.util.Base64;
 import java.util.Random;
@@ -86,12 +87,13 @@ public class Utils
         }   return string;
     }
 
-    public static String getPFXDate(InputStream pfx, String pswd)
+    public static String getPFXDate(byte[] bytes, String pswd)
     {
-        if( pfx == null || pswd == null || pswd.isBlank() ){ return null; }
+        if( bytes.length == 0 || pswd == null || pswd.isBlank() ){ return null; }
 
         try
         {
+            InputStream pfx = new ByteArrayInputStream(bytes);
             PFXData.EntityData pfxdata = PFXData.extract(pfx, pswd.toCharArray());
             return LocalDate.ofInstant(pfxdata.valid_upto(), ZoneOffset.UTC).toString();
         }   catch(Exception e)

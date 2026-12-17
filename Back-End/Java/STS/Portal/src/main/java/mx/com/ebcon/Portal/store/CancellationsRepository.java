@@ -137,7 +137,7 @@ public class CancellationsRepository
 
         try
         {
-            sp = connection.prepareCall("{call sapdocument_insert(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}");
+            sp = connection.prepareCall("{call saps4document_insert(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}");
         }   catch(SQLException e)
         {
             this.code = e.getErrorCode();
@@ -184,7 +184,7 @@ public class CancellationsRepository
         }
     }
 
-    public List<Cfdi> saplist(Connection connection, String sapversion)
+    public List<Cfdi> saplist(Connection connection)
     {
         this.code = 0;
         this.error = null;
@@ -193,8 +193,43 @@ public class CancellationsRepository
 
         try
         {
-            CallableStatement sp = connection.prepareCall("{call cancellations_viewsap(?)}");
-            sp.setString("sapver", sapversion);
+            CallableStatement sp = connection.prepareCall("{call cancellations_viewsap()}");
+            ResultSet rs = sp.executeQuery();
+
+            for(;rs.next();)
+            {
+                Cfdi cfdi = new Cfdi();
+                cfdi.setTipo(rs.getString("cfditype"));
+                cfdi.setUuid(rs.getString("cfdiuuid"));
+                cfdi.setFecha(rs.getString("issueDate"));
+                cfdi.setFolio(rs.getString("folio"));
+                cfdi.setSerie(rs.getString("serie"));
+                cfdi.setMonto(rs.getDouble("amount"));
+                cfdi.setEmisor(rs.getString("rfcEmitter"));
+                cfdi.setReceptor(rs.getString("rfcReceiver"));
+                cfdis.add(cfdi);
+            }
+
+            rs.close();
+        }   catch(SQLException e)
+        {
+            this.code = e.getErrorCode();
+            this.error = e.getMessage();
+        }
+
+        return cfdis;
+    }
+
+    public List<Cfdi> saps4list(Connection connection)
+    {
+        this.code = 0;
+        this.error = null;
+
+        List<Cfdi> cfdis = new ArrayList<Cfdi>();
+
+        try
+        {
+            CallableStatement sp = connection.prepareCall("{call cancellations_viewsaps4()}");
             ResultSet rs = sp.executeQuery();
 
             for(;rs.next();)

@@ -32,12 +32,20 @@ CREATE DEFINER = 'portaluser'@'localhost' PROCEDURE company_update
     IN xcid INTEGER UNSIGNED,
     IN pswd VARCHAR(99),
     IN csdf VARCHAR(11),
-    IN fiel VARCHAR(12),
+    IN fiel VARCHAR(11),
     IN stat VARCHAR(1),
     IN fcsd BLOB,
     IN fpfx BLOB
 )
 BEGIN
+
+    IF( csdf IS NOT NULL ) THEN
+        UPDATE companies SET expires = csdf WHERE cid = xcid;
+    END IF;
+
+    IF( fiel IS NOT NULL ) THEN
+        UPDATE companies SET expires2 = fiel WHERE cid = xcid;
+    END IF;
 
     IF( pswd IS NOT NULL ) THEN
         UPDATE companies SET cpswd = pswd WHERE cid = xcid;
@@ -51,7 +59,7 @@ BEGIN
         UPDATE companies SET cfile = fpfx WHERE cid = xcid;
     END IF;
 
-    UPDATE companies SET clock = stat, expires = csdf, expires2 = fiel, cupdt = now() WHERE cid = xcid;
+    UPDATE companies SET clock = stat, cupdt = now() WHERE cid = xcid;
 
 END $$
 DELIMITER ;
