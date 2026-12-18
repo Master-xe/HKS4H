@@ -58,7 +58,7 @@ Ext.define('Portal.view.companies.Companies', {
         text: "Sociedad",
         dataIndex: 'ccode',
         sortable: true,
-        width: 50
+        width: 75
     },{
         text: "Nombre",
         dataIndex: 'cname',

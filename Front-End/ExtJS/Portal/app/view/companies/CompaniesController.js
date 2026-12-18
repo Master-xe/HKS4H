@@ -6,8 +6,6 @@ Ext.define('Portal.view.companies.CompaniesController', {
 
     onLoadCSDBase64: function(source, options)
     {
-        csdBase64 = null;
-
         var items = document.getElementById(source.button.fileInputEl.id);
 
         if( items.files.length == 1 )
@@ -21,8 +19,6 @@ Ext.define('Portal.view.companies.CompaniesController', {
 
     onLoadPFXBase64: function(source, options)
     {
-        pfxBase64 = null;
-
         var items = document.getElementById(source.button.fileInputEl.id);
 
         if( items.files.length == 1 )
@@ -77,6 +73,9 @@ Ext.define('Portal.view.companies.CompaniesController', {
 
     onEnrollCompany: function(source, row, column)
     {
+        csdBase64 = null;
+        pfxBase64 = null;
+
         var cframe = this.lookupReference('cformwindow');
 
         if(!cframe)
@@ -172,15 +171,6 @@ Ext.define('Portal.view.companies.CompaniesController', {
 
         v.mask('Procesando...');
 
-        var ipfxBase64 = null;
-        var icsdBase64 = null;
-
-        try
-        {
-            icsdBase64 = csdBase64;
-            ipfxBase64 = pfxBase64;
-        }   catch(error){ console.log(error); }
-
         var cdata =
         {
             cid:    fvalues.companyid,
@@ -190,8 +180,8 @@ Ext.define('Portal.view.companies.CompaniesController', {
             cname:  fvalues.icmpnyname,
             cpswd:  fvalues.icpassword,
             rtype:  fvalues.idtreqtype,
-            flcsd:  icsdBase64,
-            flpfx:  ipfxBase64
+            flcsd:  csdBase64,
+            flpfx:  pfxBase64
         };
 
         Ext.Ajax.request
@@ -204,7 +194,6 @@ Ext.define('Portal.view.companies.CompaniesController', {
             jsonData: cdata,
             useDefaultXhrHeader: false,
             headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-
             success: function(response, options)
             {
                 s.proxy.extraParams = { company: "", status: "" };
